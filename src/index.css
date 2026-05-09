@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  background: #F5F4F1;
+  color: #0A0A0B;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: #0A0A0B;
+  color: #E89556;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #EDEAE3;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A0A0B;
+  border-radius: 999px;
+}
+
+/* Fade-in on scroll utility */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* No-select while dragging the reveal slider */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle grain texture overlay */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Hero radial backdrop */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 55%, rgba(232, 149, 86, 0.18) 0%, rgba(232, 149, 86, 0) 60%),
+    radial-gradient(80% 70% at 50% 90%, rgba(10, 10, 11, 0.10) 0%, rgba(10, 10, 11, 0) 70%);
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
